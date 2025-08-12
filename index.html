@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deals Hub — Amazon + Flipkart</title>
+  <meta name="theme-color" content="#ff6600" />
+  <meta name="description" content="Deals Hub — live Amazon & Flipkart deals. Share on WhatsApp. Install as app." />
+  <meta property="og:title" content="Deals Hub – Best Amazon & Flipkart Deals Today" />
+  <meta property="og:description" content="Live, auto-updating deals from Amazon & Flipkart. Share on WhatsApp. Install as app." />
+  <meta property="og:image" content="icon-512.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    // If you have a GA4 ID, replace G-XXXXXXXXXX above or set APP_CONFIG.ga4Id to override.
+    const __gaId = (window.APP_CONFIG && window.APP_CONFIG.ga4Id) || 'G-XXXXXXXXXX';
+    gtag('config', __gaId);
+    window.__track = function(event, params){ try{ gtag('event', event, params||{}); }catch(e){} };
+  </script>
+
+
+  <!-- OneSignal Web Push -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({ appId: "2b61bd51-2cf5-47cb-940d-1cc56bc2c678" });
+    });
+  </script>
+
+</head>
+<body>
+<header class="appbar">
+  <div class="brand">
+    <img src="icon-192.png" alt="logo" class="logo" />
+    <div>
+      <h1>Deals Hub</h1>
+      <p class="sub">Auto‑updating search & deal links</p>
+    </div>
+  </div>
+  <button id="installBtn" class="btn ghost" hidden>Install App</button>
+</header>
+
+<main class="container">
+  <section class="card" id="featured">
+    <h2>🔥 Today’s Handpicked Deals</h2>
+    <div id="featuredGrid" class="grid"></div>
+  </section>
+
+  <section class="card" id="topdeals">
+    <h2>🚀 Today’s Top Deals</h2>
+    <div class="tabs">
+      <button class="tab active" data-cat="smartwatches">Smartwatches</button>
+      <button class="tab" data-cat="earbuds">Earbuds</button>
+      <button class="tab" data-cat="laptops">Laptops</button>
+      <button class="tab" data-cat="mobiles_under_10k">Mobiles under ₹10k</button>
+      <button class="tab" data-cat="home_kitchen">Home & Kitchen</button>
+    </div>
+    <div id="topGrid" class="grid" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>Search any product</h2>
+    <div class="search-row">
+      <input id="q" type="text" placeholder="Try: wireless earbuds, mixer grinder, school bag" />
+      <button id="searchBtn" class="btn">Search</button>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-store="amazon">Amazon</button>
+      <button class="tab" data-store="flipkart">Flipkart</button>
+    </div>
+    <div id="results" class="grid"></div>
+  </section>
+
+  <section class="card">
+    <h2>Trending shortcuts</h2>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card">
+    <h2>Deal filters</h2>
+    <div class="filters">
+      <label><input type="checkbox" id="dealsOnly" /> Deals only</label>
+      <label><input type="checkbox" id="primeOnly" /> Prime / Assured</label>
+      <label>
+        Sort
+        <select id="sort">
+          <option value="">Relevance</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="new">Newest</option>
+          <option value="discount">Discount</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Your recent clicks</h2>
+    <ul id="history" class="history"></ul>
+  </section>
+
+  <section class="card" id="analyticsPanel" style="display:none">
+    <h2>📈 Click Analytics (local)</h2>
+    <p>This shows clicks tracked on this device (localStorage). For global analytics, add your GA4 ID.</p>
+    <div class="filters">
+      <button class="btn" id="exportCSV">Export CSV</button>
+      <button class="btn" id="resetStats">Reset</button>
+    </div>
+    <div id="statsTable" class="grid"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <small>© 2025 Deals Hub · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a> · <a href="#" id="clearHistory">clear history</a></small>
+</footer>
+
+<div class="pushbar"><button id="pushBtn" onclick="askPushPermission()">Enable Deal Alerts</button></div>
+
+<script>
+  window.APP_CONFIG = { amazonTag: "dealshubstore-21", flipkartId: "preeyeshm", onesignalAppId: "2b61bd51-2cf5-47cb-940d-1cc56bc2c678", ga4Id: "G-XXXXXXXXXX" };
+</script>
+<script src="app.js"></script>
+</body>
+</html>
